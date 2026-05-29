@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #800000;
+    --accent-color: #D4AF37;
+    --dark-bg: #1a1a1a;
+    --light-card: #ffffff;
+    --text-dark: #333333;
+    --transition-speed: 0.3s;
+}
+
+body {
+    font-family: 'Kantumruy Pro', sans-serif;
+    background-color: #f4f6f9;
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* Header UI Elements */
+.pagoda-header {
+    background-color: var(--primary-color);
+    border-bottom: 4px solid var(--accent-color);
+    color: white;
+    padding: 12px 24px;
+    z-index: 1050;
+}
+
+.pagoda-logo img {
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color);
+}
+
+.org-title {
+    font-weight: 700;
+    color: var(--accent-color);
+    letter-spacing: 1px;
+}
+
+/* Layout Architecture */
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+}
+
+#sidebar {
+    min-width: 260px;
+    max-width: 260px;
+    background: var(--primary-color);
+    color: #fff;
+    transition: all var(--transition-speed);
+    border-right: 2px solid var(--accent-color);
+    min-height: calc(100vh - 78px);
+}
+
+#sidebar.active {
+    margin-left: -260px;
+}
+
+#sidebar .sidebar-header {
+    padding: 20px;
+    background: rgba(0,0,0,0.2);
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+#sidebar ul p {
+    color: #fff;
+    padding: 10px;
+}
+
+#sidebar ul li a {
+    padding: 14px 20px;
+    font-size: 1.1em;
+    display: block;
+    color: #f8f9fa;
+    text-decoration: none;
+    border-left: 4px solid transparent;
+    transition: all 0.2s;
+}
+
+#sidebar ul li a:hover, #sidebar ul li.active > a {
+    color: var(--accent-color);
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 4px solid var(--accent-color);
+}
+
+#content {
+    width: 100%;
+    padding: 30px;
+    transition: all var(--transition-speed);
+}
+
+/* Cards & Layout Visuals */
+.card-dashboard {
+    background: var(--light-card);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: none;
+    border-top: 4px solid var(--primary-color);
+    transition: transform var(--transition-speed);
+}
+
+.card-dashboard:hover {
+    transform: translateY(-5px);
+}
+
+.btn-pagoda {
+    background-color: var(--primary-color);
+    color: white;
+    border: 1px solid var(--accent-color);
+}
+
+.btn-pagoda:hover {
+    background-color: #600000;
+    color: var(--accent-color);
+}
+
+/* Adaptive Form Components */
+@media (max-width: 768px) {
+    #sidebar { margin-left: -260px; }
+    #sidebar.active { margin-left: 0; }
+    #sidebarCollapse span { display: none; }
+}
+
+/* Printing Utilities */
+@media print {
+    #sidebar, .pagoda-header, .btn, .form-container, .no-print {
+        display: none !important;
+    }
+    #content {
+        width: 100% !important;
+        padding: 0 !important;
+    }
+}
